@@ -1,0 +1,17 @@
+export function createController(api,{change=()=>{},modeChange=()=>{}}={}){
+ let language='EN',mode='EN',shift=false
+ const text=()=>{const t=api.getTextContext();return typeof t==='string'?t:''}
+ const onMode=()=>modeChange()
+ return {
+  get language(){return language},get mode(){return mode},get shift(){return shift},text,
+  type(key){ api.inputText(shift&&mode!=='NUM'?key.toUpperCase():key);if(shift&&mode!=='NUM'){shift=false;onMode()}else change() },
+  space(){api.inputText(' ');change()},
+  erase(){if(text().length)api.backspace(1);change()},
+  toggleShift(){if(mode==='NUM')mode=language;else shift=!shift;onMode()},
+  symbols(){mode=mode==='NUM'?language:'NUM';shift=false;onMode()},
+  toggleLanguage(){language=language==='EN'?'RU':'EN';mode=language;shift=false;onMode()},
+  selectKeyboard(){if(api.SELECT!=null)api.sendFnKey(api.SELECT)},
+  action(){api.sendFnKey(text().length?api.ENTER:api.CANCEL==null?5:api.CANCEL)},
+  resume(){change()}
+ }
+}

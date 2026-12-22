@@ -1,0 +1,22 @@
+{
+  "name": "zepp-ru-en-keyboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "assets": "node scripts/assets.mjs",
+    "build": "npm run assets && zeus build",
+    "preview:max": "zeus preview --target \"Amazfit Bip Max\"",
+    "preview:bip6": "zeus preview --target \"Amazfit Bip 6\""
+  },
+  "devDependencies": {
+    "@zeppos/zeus-cli": "1.10.3",
+    "sharp": "0.33.5"
+  },
+  "overrides": {
+    "encoding": {
+      "iconv-lite": "0.7.3"
+    }
+  }
+}

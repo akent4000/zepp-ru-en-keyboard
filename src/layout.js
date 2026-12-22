@@ -1,0 +1,29 @@
+export const ROWS={EN:['qwertyuiop','asdfghjkl','zxcvbnm'],RU:['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'],NUM:['1234567890','?!.,:;@#','-+/()=*%']}
+const round=Math.round
+const bounds=(cx,cy,w,h)=>({x:round(cx-w/2),y:round(cy-h/2),w:round(w),h:round(h)})
+export function keyboardLayout(w,h,mode='EN'){
+ const rows=ROWS[mode]||ROWS.EN, ry=y=>y*h/514
+ const rowHeight=round(80*h/514)
+ function cells(values,cy,pitch){
+  const count=values.length,left=(w-count*pitch)/2
+  return Array.from(values,(key,i)=>{
+   const x=round(left+i*pitch),right=round(left+(i+1)*pitch)
+   return {key,x,y:round(ry(cy)-rowHeight/2),w:right-x,h:rowHeight}
+  })
+ }
+ const first=cells(rows[0],190,w/rows[0].length)
+ const second=cells(rows[1],280,mode==='EN'?w*46/432:mode==='RU'?w/12:w*.10)
+ const third=cells('^'+rows[2],368,mode==='EN'?w*46/432:mode==='RU'?w*40/432:w*.10)
+ const shift=third.shift(),bottomH=round(66*h/514),bottomW=round(86*w/432),spaceW=round(102*w/432)
+ return {keys:[first,second,third],shift,
+  draft:{x:round(w*.065),y:round(ry(57)),w:round(w*.72),h:round(ry(66))},
+  erase:bounds(w*.875,ry(90),round(w*.13),round(ry(58))),
+  language:bounds(w*102/432,ry(458),bottomW,bottomH),
+  space:bounds(w*212/432,ry(458),spaceW,bottomH),
+  action:bounds(w*323/432,ry(458),bottomW,bottomH)}
+}
+export function letterSize(w,rect,key){
+ const wide=/[mwшщъыжюМWШЩЪЫЖЮ]/u.test(key)
+ return Math.min(round(w*43/432),Math.floor((rect.w-2)/(key.length>1?key.length*.68:wide?.92:.74)))
+}
+export const iconPath=(name,r,state='up')=>'keys/'+name+'-'+r.w+'x'+r.h+'-'+state+'.png'

@@ -1,0 +1,131 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 20003,
+    "appName": "RU EN Keyboard",
+    "appType": "app",
+    "version": {
+      "code": 1,
+      "name": "0.1.0"
+    },
+    "icon": "icon.png",
+    "vender": "Akent",
+    "description": "Offline bilingual QWERTY keyboard"
+  },
+  "permissions": [
+    "device:os.input.method",
+    "data:os.device.info"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "4.2",
+      "target": "4.2",
+      "minVersion": "4.2"
+    }
+  },
+  "targets": {
+    "bip6": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        },
+        "data-widget": {
+          "widgets": [
+            {
+              "name": "RU / EN",
+              "path": "data-widget/index",
+              "icon": "icon.png",
+              "runtime": {
+                "ability": [
+                  {
+                    "name": "en-US",
+                    "type": 2,
+                    "subType": []
+                  },
+                  {
+                    "name": "ru-RU",
+                    "type": 2,
+                    "subType": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "deviceSource": 9765120,
+          "st": "s",
+          "sr": "w390",
+          "dw": 390
+        },
+        {
+          "deviceSource": 9765121,
+          "st": "s",
+          "sr": "w390",
+          "dw": 390
+        },
+        {
+          "deviceSource": 10158337,
+          "st": "s",
+          "sr": "w390",
+          "dw": 390
+        }
+      ],
+      "designWidth": 390
+    },
+    "bip-max": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index"
+          ]
+        },
+        "data-widget": {
+          "widgets": [
+            {
+              "name": "RU / EN",
+              "path": "data-widget/index",
+              "icon": "icon.png",
+              "runtime": {
+                "ability": [
+                  {
+                    "name": "en-US",
+                    "type": 2,
+                    "subType": []
+                  },
+                  {
+                    "name": "ru-RU",
+                    "type": 2,
+                    "subType": []
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "deviceSource": 11206915,
+          "st": "s",
+          "sr": "w432",
+          "dw": 432
+        }
+      ],
+      "designWidth": 432
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "RU EN Keyboard"
+    },
+    "ru-RU": {
+      "appName": "RU EN Keyboard"
+    }
+  },
+  "defaultLanguage": "en-US"
+}

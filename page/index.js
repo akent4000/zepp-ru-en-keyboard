@@ -1,7 +1,8 @@
 import * as ui from '@zos/ui'
 import {getDeviceInfo} from '@zos/device'
+import {screenForDevice} from '../src/layout.js'
 Page({
- build(){this.size=getDeviceInfo();this.nodes=[];this.drawGuide()},
+ build(){this.size=screenForDevice(getDeviceInfo());this.nodes=[];this.drawGuide()},
  drawGuide(){
   for(const item of this.nodes||[])ui.deleteWidget(item)
   this.nodes=[]

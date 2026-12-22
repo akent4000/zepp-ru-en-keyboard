@@ -1,5 +1,13 @@
 export const ROWS={EN:['qwertyuiop','asdfghjkl','zxcvbnm'],RU:['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'],NUM:['1234567890','?!.,:;@#','-+/()=*%']}
 const round=Math.round
+// Bip Max has a legacy 390×450 compatibility canvas unless pike is enabled.
+// Match the real target ID even if the DataWidget reports the legacy geometry.
+export function screenForDevice(info){
+ const source=Number(info.deviceSource)
+ if(source===11206915)return {width:432,height:514}
+ if([9765120,9765121,10158337].includes(source))return {width:390,height:450}
+ return {width:info.width,height:info.height}
+}
 const bounds=(cx,cy,w,h)=>({x:round(cx-w/2),y:round(cy-h/2),w:round(w),h:round(h)})
 export function keyboardLayout(w,h,mode='EN'){
  const rows=ROWS[mode]||ROWS.EN, ry=y=>y*h/514

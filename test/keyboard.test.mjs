@@ -1,10 +1,19 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {keyboardLayout,ROWS,letterSize,iconPath} from '../src/layout.js'
+import {keyboardLayout,ROWS,letterSize,iconPath,screenForDevice} from '../src/layout.js'
 import {createController} from '../src/controller.js'
 import {createKeyboardView} from '../src/renderer.js'
 const hits=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y
+test('Bip Max always uses its full native 432×514 canvas and declares Pike support',async()=>{
+ const manifest=JSON.parse(await readFile(new URL('../app.json',import.meta.url),'utf8'))
+ assert.equal(manifest.app._pikeCompatibled,1)
+ assert.deepEqual(screenForDevice({deviceSource:11206915,width:390,height:450}),{width:432,height:514})
+ assert.deepEqual(screenForDevice({deviceSource:9765120,width:390,height:450}),{width:390,height:450})
+ const g=keyboardLayout(432,514,'EN')
+ assert.equal(g.keys[0].at(-1).x+g.keys[0].at(-1).w,432)
+ assert.equal(g.language.y+g.language.h/2,458)
+})
 for(const [target,w,h] of [['bip6',390,450],['bip-max',432,514]])test('full-width keys and icons fit '+target,async()=>{
  for(const mode of ['EN','RU','NUM']){
   const g=keyboardLayout(w,h,mode)

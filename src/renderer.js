@@ -36,8 +36,9 @@ export function createKeyboardView(ui,api,{width:w,height:h}){
   destroy();g=keyboardLayout(w,h,controller.mode)
   widgets.push(ui.createWidget(ui.widget.FILL_RECT,{x:0,y:0,w,h,color:0}))
   for(const row of g.keys)for(const r of row)widgets.push(button(r,controller.shift?r.key.toUpperCase():r.key,()=>controller.type(r.key)))
-  if(controller.mode==='NUM')widgets.push(button(g.shift,controller.language==='RU'?'АБВ':'ABC',()=>controller.toggleShift()))
+  if(controller.mode!==controller.language)widgets.push(button(g.shift,controller.mode==='NUM'?'#+=':'123',()=>controller.toggleShift()))
   else widgets.push(icon(g.shift,controller.shift?'shift-on':'shift',()=>controller.toggleShift(),()=>controller.symbols()))
+  widgets.push(button(g.mode,controller.mode===controller.language?'123':controller.language==='RU'?'АБВ':'ABC',()=>controller.symbols()))
   widgets.push(icon(g.language,'globe',()=>controller.toggleLanguage(),()=>controller.selectKeyboard()))
   refresh()
  }

@@ -1,4 +1,4 @@
-export const ROWS={EN:['qwertyuiop','asdfghjkl','zxcvbnm'],RU:['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'],NUM:['1234567890','?!.,:;@#','-+/()=*%']}
+export const ROWS={EN:['qwertyuiop','asdfghjkl','zxcvbnm'],RU:['йцукенгшщзхъ','фывапролджэ','ячсмитьбю'],NUM:['1234567890','!?.,:;@#&','-+/*=()%'],SYM:['[]{}<>_~|^', '\\"\'`$\u20ac\xa3\xb0\u2116', '\xd7\xf7\xb1\u2013\u2014\u2026\xab\xbb']}
 const round=Math.round
 // Bip Max has a legacy 390×450 compatibility canvas unless pike is enabled.
 // Match the real target ID even if the DataWidget reports the legacy geometry.
@@ -26,9 +26,10 @@ export function keyboardLayout(w,h,mode='EN'){
  return {keys:[first,second,third],shift,
   draft:{x:round(w*.065),y:round(ry(57)),w:round(w*.72),h:round(ry(66))},
   erase:bounds(w*.875,ry(90),round(w*.13),round(ry(58))),
-  language:bounds(w*102/432,ry(458),bottomW,bottomH),
-  space:bounds(w*212/432,ry(458),spaceW,bottomH),
-  action:bounds(w*323/432,ry(458),bottomW,bottomH)}
+  mode:bounds(w*59/432,ry(458),round(62*w/432),bottomH),
+  language:bounds(w*135/432,ry(458),bottomW,bottomH),
+  space:bounds(w*231/432,ry(458),spaceW,bottomH),
+  action:bounds(w*328/432,ry(458),bottomW,bottomH)}
 }
 export function letterSize(w,rect,key){
  const wide=/[mwшщъыжюМWШЩЪЫЖЮ]/u.test(key)

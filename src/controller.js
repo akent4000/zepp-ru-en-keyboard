@@ -4,12 +4,12 @@ export function createController(api,{change=()=>{},modeChange=()=>{}}={}){
  const onMode=()=>modeChange()
  return {
   get language(){return language},get mode(){return mode},get shift(){return shift},text,
-  type(key){ api.inputText(shift&&mode!=='NUM'?key.toUpperCase():key);if(shift&&mode!=='NUM'){shift=false;onMode()}else change() },
+  type(key){ api.inputText(shift&&mode===language?key.toUpperCase():key);if(shift&&mode===language){shift=false;onMode()}else change() },
   space(){api.inputText(' ');change()},
   erase(){if(text().length)api.backspace(1);change()},
-  toggleShift(){if(mode==='NUM')mode=language;else shift=!shift;onMode()},
-  symbols(){mode=mode==='NUM'?language:'NUM';shift=false;onMode()},
-  toggleLanguage(){language=language==='EN'?'RU':'EN';mode=language;shift=false;onMode()},
+  toggleShift(){if(mode===language)shift=!shift;else mode=mode==='NUM'?'SYM':'NUM';onMode()},
+  symbols(){mode=mode===language?'NUM':language;shift=false;onMode()},
+  toggleLanguage(){language=language==='EN'?'RU':'EN';if(mode!=='NUM'&&mode!=='SYM')mode=language;shift=false;onMode()},
   selectKeyboard(){if(api.SELECT!=null)api.sendFnKey(api.SELECT)},
   action(){api.sendFnKey(text().length?api.ENTER:api.CANCEL==null?5:api.CANCEL)},
   resume(){change()}
